@@ -1,0 +1,289 @@
+{
+  "name": "zovo-sourcemap-tsbuild-viewer",
+  "displayName": "Source Map & TSBuild Viewer",
+  "description": "Inspect JS/TS/CSS .map source maps and .tsbuildinfo caches offline: embedded sourcesContent bloat, VLQ mappings, path leaks and secrets.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/zovo-sourcemap-tsbuild-viewer"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/zovo-sourcemap-tsbuild-viewer/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/zovo-sourcemap-tsbuild-viewer#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "sourcemap",
+    "source-map",
+    "tsbuildinfo",
+    "typescript",
+    "javascript",
+    "webpack",
+    "vite",
+    "esbuild",
+    "vlq",
+    "offline"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-sourcemap.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-sourcemap.viewer",
+        "displayName": "Source Map & TSBuild Viewer",
+        "selector": [
+          { "filenamePattern": "*.js.map" },
+          { "filenamePattern": "*.mjs.map" },
+          { "filenamePattern": "*.cjs.map" },
+          { "filenamePattern": "*.css.map" },
+          { "filenamePattern": "*.sourcemap" },
+          { "filenamePattern": "*.tsbuildinfo" }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoSourceMap.openWith",
+        "title": "Open in Source Map & TSBuild Viewer",
+        "category": "Source Map & TSBuild Viewer",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "zovoSourceMap.openSample",
+        "title": "Open the Sample .js.map",
+        "category": "Source Map & TSBuild Viewer"
+      },
+      {
+        "command": "zovoSourceMap.openWalkthrough",
+        "title": "Get Started",
+        "category": "Source Map & TSBuild Viewer"
+      },
+      {
+        "command": "zovoSourceMap.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Source Map & TSBuild Viewer"
+      },
+      {
+        "command": "zovoSourceMap.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Source Map & TSBuild Viewer"
+      },
+      {
+        "command": "zovoSourceMap.auditSourceMap",
+        "title": "Audit source map or tsbuildinfo (Pro, 1 free try)",
+        "category": "Source Map & TSBuild Viewer"
+      },
+      {
+        "command": "zovoSourceMap.diffSourceMap",
+        "title": "Compare two source maps (Pro, 1 free try)",
+        "category": "Source Map & TSBuild Viewer"
+      },
+      {
+        "command": "zovoSourceMap.exportSourceMapInventory",
+        "title": "Export source map inventory (Pro, 1 free try)",
+        "category": "Source Map & TSBuild Viewer"
+      },
+      {
+        "command": "zovoSourceMap.zovoPro.auditSourceMap",
+        "title": "Zovo Pro: Audit source map or tsbuildinfo"
+      },
+      {
+        "command": "zovoSourceMap.zovoPro.diffSourceMap",
+        "title": "Zovo Pro: Compare two source maps"
+      },
+      {
+        "command": "zovoSourceMap.zovoPro.exportSourceMapInventory",
+        "title": "Zovo Pro: Export source map inventory"
+      },
+      {
+        "command": "zovoSourceMap.zovoTitle.auditSourceMap",
+        "title": "Zovo Pro: Audit source map or tsbuildinfo"
+      },
+      {
+        "command": "zovoSourceMap.zovoTitle.diffSourceMap",
+        "title": "Zovo Pro: Compare two source maps"
+      },
+      {
+        "command": "zovoSourceMap.zovoTitle.exportSourceMapInventory",
+        "title": "Zovo Pro: Export source map inventory"
+      },
+      {
+        "command": "zovoSourceMap.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSourceMap.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSourceMap.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSourceMap.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSourceMap.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSourceMap.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoSourceMap.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoSourceMap.zovoTitle.auditSourceMap",
+          "when": "activeCustomEditorId == 'zovo-sourcemap.viewer' && config.zovoSourceMap.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoSourceMap.zovoTitle.diffSourceMap",
+          "when": "activeCustomEditorId == 'zovo-sourcemap.viewer' && config.zovoSourceMap.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoSourceMap.zovoTitle.exportSourceMapInventory",
+          "when": "activeCustomEditorId == 'zovo-sourcemap.viewer' && config.zovoSourceMap.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoSourceMap.openWith",
+          "when": "resourceFilename =~ /(\\.(js|mjs|cjs|css)\\.map|\\.(sourcemap|tsbuildinfo))$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoSourceMap.zovoPro.auditSourceMap",
+          "when": "resourceFilename =~ /(\\.(js|mjs|cjs|css)\\.map|\\.(sourcemap|tsbuildinfo))$/i && !explorerResourceIsFolder && config.zovoSourceMap.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoSourceMap.zovoPro.diffSourceMap",
+          "when": "resourceFilename =~ /(\\.(js|mjs|cjs|css)\\.map|\\.(sourcemap|tsbuildinfo))$/i && !explorerResourceIsFolder && config.zovoSourceMap.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoSourceMap.zovoPro.exportSourceMapInventory",
+          "when": "resourceFilename =~ /(\\.(js|mjs|cjs|css)\\.map|\\.(sourcemap|tsbuildinfo))$/i && !explorerResourceIsFolder && config.zovoSourceMap.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        { "command": "zovoSourceMap.auditSourceMap", "when": "config.zovoSourceMap.showProTools" },
+        { "command": "zovoSourceMap.diffSourceMap", "when": "config.zovoSourceMap.showProTools" },
+        { "command": "zovoSourceMap.exportSourceMapInventory", "when": "config.zovoSourceMap.showProTools" },
+        { "command": "zovoSourceMap.zovoPro.auditSourceMap", "when": "false" },
+        { "command": "zovoSourceMap.zovoPro.diffSourceMap", "when": "false" },
+        { "command": "zovoSourceMap.zovoPro.exportSourceMapInventory", "when": "false" },
+        { "command": "zovoSourceMap.zovoTitle.auditSourceMap", "when": "false" },
+        { "command": "zovoSourceMap.zovoTitle.diffSourceMap", "when": "false" },
+        { "command": "zovoSourceMap.zovoTitle.exportSourceMapInventory", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "Source Map & TSBuild Viewer",
+      "properties": {
+        "zovoSourceMap.maxFileMB": {
+          "type": "number",
+          "default": 64,
+          "minimum": 1,
+          "maximum": 512,
+          "description": "Source map and .tsbuildinfo files up to this size open in Source Map & TSBuild Viewer."
+        },
+        "zovoSourceMap.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed source files, compiler options and findings shown on one page."
+        },
+        "zovoSourceMap.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (audit, diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoSourceMap.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 source map or .tsbuildinfo files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoSourceMap.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.sourcemapts.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoSourceMap.start",
+        "title": "Get started with Source Map & TSBuild Viewer",
+        "description": "Inspect .js.map, .css.map, .sourcemap and .tsbuildinfo files offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a source map or tsbuildinfo file",
+            "description": "Click any .js.map, .css.map, .sourcemap or .tsbuildinfo file in the Explorer, or run Open in Source Map & TSBuild Viewer.\n[Open the sample .js.map](command:zovoSourceMap.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A .js.map file open in Source Map & TSBuild Viewer showing embedded source files, VLQ mapping stats and security findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoSourceMap.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}

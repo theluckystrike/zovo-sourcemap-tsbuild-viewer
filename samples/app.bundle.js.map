@@ -1,0 +1,19 @@
+{
+  "version": 3,
+  "file": "app.bundle.js",
+  "sourceRoot": "",
+  "sources": [
+    "src/index.ts",
+    "src/config/.env.production",
+    "/Users/dev/workspace/web/src/auth.ts",
+    "node_modules/lodash-es/lodash.js"
+  ],
+  "sourcesContent": [
+    "export function bootApp(cfg: any) { return cfg.endpoint; }\n",
+    "export const API_URL = 'https://api.example.internal';\nexport const api_key = 'demo_example_secret_token_9999';\n",
+    "export function verifySession(tok: string) { return tok.length > 12; }\n",
+    "// vendored utility bundle\nexport function cloneDeep(v: any) { return JSON.parse(JSON.stringify(v)); }\n"
+  ],
+  "names": ["bootApp", "cfg", "API_URL", "verifySession", "cloneDeep"],
+  "mappings": "AAAA,OAAO,SAAS,OAAO,CAAC,GAAG;AAC3B,OAAO,IAAM,OAAO;AACpB,OAAO,SAAS,aAAa,CAAC,GAAG;AACjC,OAAO,SAAS,SAAS,CAAC,CAAC"
+}

@@ -1,0 +1,25 @@
+{
+  "program": {
+    "fileNames": [
+      "./src/index.ts",
+      "/Users/dev/workspace/web/src/billing.ts",
+      "./node_modules/typescript/lib/lib.es2022.d.ts"
+    ],
+    "fileInfos": {
+      "1": { "version": "a1b2c3d4e5f60718", "affectsGlobalScope": false },
+      "2": { "version": "9f8e7d6c5b4a3210", "affectsGlobalScope": true },
+      "3": { "version": "0011223344556677", "affectsGlobalScope": true }
+    },
+    "options": {
+      "target": 9,
+      "module": 199,
+      "strict": false,
+      "inlineSources": true,
+      "sourceMap": true
+    },
+    "semanticDiagnosticsPerFile": [
+      [2, [{ "code": 2322, "messageText": "Type 'string' is not assignable to type 'number'." }]]
+    ]
+  },
+  "version": "5.6.3"
+}
